@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>さんすうプリント工房｜学年と単元をえらぶと、問題と答えのプリントが出ます</title>
+<meta name="description" content="学年と単元をえらぶだけで、計算プリントと答えのプリントがその場でできます。答えは計算で作っているので、必ず合います。印刷もPDFの保存もできます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">さんすうプリント工房 — 見本ページ</p>
+    <h1>学年と単元をえらぶと、<br>プリントと答えがその場で出ます。</h1>
+    <p class="lead">全部で14の単元。問題も答えも、文章を書くAIではなく計算で作っています。<br>
+      同じ組み合わせを何回えらんでも同じ問題が出るので、答えだけ先に刷っておけます。</p>
+    <p class="note">このページは記事「さんすうプリント工房」の見本です。買う前に、出てくるものをそのまま触って確かめられます。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel">
+    <h2>1. えらぶ</h2>
+    <div class="controls">
+      <label>単元
+        <select id="unit"></select>
+      </label>
+      <label>問題の数
+        <select id="count"></select>
+      </label>
+      <label>何枚目か（番号を変えると別の問題になります）
+        <input id="seed" type="number" value="1" min="1" max="9999">
+      </label>
+      <label>なまえ（空でもかまいません）
+        <input id="name" type="text" maxlength="12" placeholder="">
+      </label>
+    </div>
+    <div class="btns">
+      <button id="make" class="primary">プリントを作る</button>
+      <button id="print">印刷する／PDFで保存</button>
+      <label class="chk"><input type="checkbox" id="showAns"> 答えのプリントも見る</label>
+    </div>
+    <p class="hint" id="hint">※ 印刷のダイアログで「送信先：PDFに保存」をえらぶとPDFになります。余白は「なし」。</p>
+  </section>
+
+  <section class="panel">
+    <h2>2. 出てきたもの</h2>
+    <div id="stage" class="stage"></div>
+  </section>
+
+  <section class="panel">
+    <h2>3. 1か月ぶんをまとめて出したもの</h2>
+    <p>メモ1枚（コース・1日の問題数・日数・単元）から、28日ぶんをまとめて書き出した実物です。
+      下の4つはこのページを作ったときに出たファイルそのものです。</p>
+    <ul class="files" id="files"></ul>
+    <p class="small">測ったもの：28日ぶん460問の書き出しが3回とも3.6〜3.8秒。問題文を読み直す検算で答えのまちがいは0。
+      A4に収まっているかを28枚ぶん測ってはみ出し0枚。</p>
+  </section>
+
+  <section class="panel limits">
+    <h2>正直に書いておくこと</h2>
+    <ul>
+      <li>これは計算のプリントです。漢字・国語・理科・社会のプリントは作れません。</li>
+      <li>図形・グラフ・単位の換算・比例の単元は入っていません。</li>
+      <li>学校の教科書の順番に合わせてはいません。単元の名前で選んでください。</li>
+      <li>このプリントを実際の子どもに解かせて、点数が上がったかどうかは測っていません。</li>
+      <li>確かめたのは macOS の Chrome と Safari だけです。</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>さんすうプリント工房 — 記事の見本ページ</p>
+    <p class="small">文字は Zen Maru Gothic（SIL Open Font License 1.1）を使っています。</p>
+  </div>
+</footer>
+
+<iframe id="sandbox" title="印刷用" style="position:fixed;left:-9999px;width:800px;height:600px;border:0;"></iframe>
+<script src="core.js"></script>
+<script src="layout.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
