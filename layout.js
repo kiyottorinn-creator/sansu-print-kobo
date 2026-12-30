@@ -133,6 +133,7 @@ footer{margin-top:4mm;display:flex;justify-content:space-between;font-size:3.2mm
 .record th{background:#e8f1ee;color:#2f5f55;}
 .record td.w{min-width:13mm;}
 .record td.l{text-align:left;font-size:3.1mm;}
+.record td:nth-child(2){white-space:nowrap;}
 .record .note{margin-top:5mm;font-size:3.6mm;color:#55646f;}
 `;
   }
